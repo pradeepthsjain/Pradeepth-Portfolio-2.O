@@ -382,8 +382,12 @@ export function initLens3D() {
   let cur = -1, start = 0, visible = false, raf = 0, rx = .4, ry = 0, mx = 0, my = 0, lastSec = -1;
   function show(i) {
     if (i === cur || i < 0) return;
-    S.set(pos); SA.set(al); SC.set(co);
+    // each film assembles out of fresh, invisible dust, so the previous card's
+    // shape never flashes up inside the new card
+    for (let j = 0; j < N * 3; j++) S[j] = rr(-3, 3);
+    SA.fill(0); SC.fill(0);
     cur = i; start = performance.now(); lastSec = -1;
+    [rx, ry] = films[i].view;                                  // start at the new film's own angle
     const card = cards[i]; card.insertBefore(wrap, card.querySelector('.art')?.nextSibling || card.firstChild);
     size(); kick();
   }
