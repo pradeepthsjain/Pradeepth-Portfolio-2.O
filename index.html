@@ -125,9 +125,17 @@
 <!-- ============ CODE / PROJECTS ============ -->
 <section id="work">
   <div class="sec-head rv"><h2>Code<em>,</em> shipped</h2><span class="mono">Scene 03<br>Selected software</span></div>
-  <div class="term rv">
-    <div class="top"><i></i><i></i><i></i><span class="mono">pradeepth@blr: ~</span></div>
-    <pre id="termtxt"></pre>
+  <!-- a small zsh session over the projects (src/js/shell.js) -->
+  <div class="term sh rv" id="shell">
+    <div class="top"><i></i><i></i><i></i><span class="mono" id="shTitle">pradeepth@blr: ~</span><span class="mono sh-tag">zsh</span></div>
+    <div class="sh-body" id="shBody">
+      <div id="shOut"></div>
+      <form class="sh-in" id="shForm" autocomplete="off">
+        <div class="ps1" id="shPs"></div>
+        <label class="sh-line"><span class="ar" id="shArrow">❯</span><input id="shIn" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Type a shell command, e.g. ls or cd projects"></label>
+      </form>
+    </div>
+    <div class="sh-chips mono" id="shChips" aria-label="Suggested commands"></div>
   </div>
   <!-- GitHub heatmap — set githubUser in src/data/content.js -->
   <div class="gh rv" id="gh">

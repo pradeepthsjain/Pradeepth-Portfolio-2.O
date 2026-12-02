@@ -27,7 +27,7 @@ Almost all text you'll want to change is in **`src/data/content.js`**, so you do
 | Social links (Contact buttons; `terminal: true` also lists one in the terminal) | `socials` |
 | GitHub username for the contribution heatmap | `githubUser` |
 | Rotating hero roles ("I write software…") | `roles` |
-| Typing terminal in the Code section | `codeIntro` |
+| Code-section shell: intro banner (`codeIntro`); its `~/projects/` folders, READMEs and `ls -l` come from `projects` | `codeIntro`, `projects` |
 | Project cards (+ their one-liners in the terminal's `projects`) | `projects` |
 | Photography gallery | `photos` |
 | Cinematography reel | `reel` |
@@ -68,6 +68,7 @@ src/js/
   scene3d.js          hero 3D: the laptop "build" film (code types, compiles, ✓) behind the name
   lens3d.js           "Five lenses" 3D films: code compiles, shutter + print, FPV run, summit climb, arpeggio
   pointkit.js         point-sampling helpers shared by both
+  shell.js            Code-section zsh: ls / cd / cat / tree / open . over ~/projects (built from content.projects)
 ```
 
 Shared state is imported, not global: `termOpen()` comes from `terminal.js`, and `egg()` / `trackChord()` from `eggs.js`.

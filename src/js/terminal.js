@@ -62,7 +62,7 @@ function openTerm() {
 Type <span class="s">help</span> to see what I can do. <span class="d">↑↓ history · Tab autocomplete · Esc close</span>
 `);
   }
-  setTimeout(() => { tin.focus(); moveCaret() }, 50);
+  setTimeout(() => { if (termOpen()) { tin.focus(); moveCaret() } }, 50);   // not if it was closed again within 50ms
 }
 const closeTerm = hideTerm;   // Esc, backdrop click, `exit` — hide, keep the session
 const go = id => { closeTerm(); setTimeout(() => document.querySelector(id).scrollIntoView({ behavior: 'smooth' }), 250) };

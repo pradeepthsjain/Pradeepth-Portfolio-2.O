@@ -1,5 +1,5 @@
 /* Gate Run: canvas FPV racer — hold to thrust, gates, battery pickups, SIGNAL LOST, best score */
-import { $, AC, beep, readLS, writeLS } from './utils.js';
+import { $, AC, beep, readLS, writeLS, inField } from './utils.js';
 import { termOpen } from './terminal.js';
 import { egg } from './eggs.js';
 
@@ -41,7 +41,7 @@ export function initGame() {
   const up = () => hold = false;
   scr.addEventListener('pointerdown', down); addEventListener('pointerup', up); scr.addEventListener('pointerleave', up);
   addEventListener('keydown', e => {
-    if (!visible || termOpen()) return;
+    if (!visible || termOpen() || inField()) return;
     if (e.code === 'Space'){ e.preventDefault(); if (!e.repeat) down(e) }
     if (e.key === 'Escape' && state === 'play') paused = !paused;
   });

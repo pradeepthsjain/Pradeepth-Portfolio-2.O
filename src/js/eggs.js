@@ -2,7 +2,7 @@
    EASTER EGGS (5 secrets, saved in localStorage 'pd-eggs')
    konami · dcut · chord · coffee · pilot
    ========================================================= */
-import { $, beep, readLS, writeLS } from './utils.js';
+import { $, beep, readLS, writeLS, inField } from './utils.js';
 import { termOpen } from './terminal.js';
 
 export const EGGS = {
@@ -52,7 +52,7 @@ export function initEggs() {
   // 1) Konami code → FPV drone flies across the page
   const KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let kp = 0;
   addEventListener('keydown', e => {
-    if (termOpen()) return;
+    if (termOpen() || inField()) return;
     kp = (e.key === KON[kp] || e.key.toLowerCase() === KON[kp]) ? kp + 1 : (e.key === KON[0] ? 1 : 0);
     if (kp === KON.length) { kp = 0; flyDrone(); egg('konami') }
   });

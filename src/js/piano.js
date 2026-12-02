@@ -1,5 +1,5 @@
 /* Piano: playable C4–E5, Web Audio synth, keyboard mapping, rising note roll, demo tune */
-import { $, AC } from './utils.js';
+import { $, AC, inField } from './utils.js';
 import { termOpen } from './terminal.js';
 import { trackChord } from './eggs.js';
 
@@ -46,7 +46,7 @@ export function initPiano() {
   }
   piano.addEventListener('pointerdown', e => { const k = e.target.closest('[data-m]'); if (k) press(+k.dataset.m) });
   const held = new Set();
-  addEventListener('keydown', e => { if (termOpen()) return; const m = keyMap[e.key.toLowerCase()]; if (m && !held.has(m) && !e.metaKey && !e.ctrlKey) { held.add(m); press(m) } });
+  addEventListener('keydown', e => { if (termOpen() || inField()) return; const m = keyMap[e.key.toLowerCase()]; if (m && !held.has(m) && !e.metaKey && !e.ctrlKey) { held.add(m); press(m) } });
   addEventListener('keyup', e => held.delete(keyMap[e.key.toLowerCase()]));
   $('#demo').addEventListener('click', () => tune.forEach(([m, t]) => setTimeout(() => press(m), t)));
 }

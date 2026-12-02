@@ -21,3 +21,8 @@ export function beep(f, d) {
 /* ---------- localStorage (always guarded) ---------- */
 export function readLS(key) { try { return localStorage.getItem(key) } catch (_) { return null } }
 export function writeLS(key, v) { try { localStorage.setItem(key, v) } catch (_) {} }
+
+/* project folder name, shared by the project cards (#pj-<slug>) and the Code-section shell */
+export const slug = p => p.slug || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* true while the visitor is typing in a text field (the page's key shortcuts stand down) */
+export const inField = () => /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
