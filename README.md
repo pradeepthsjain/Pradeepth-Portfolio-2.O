@@ -65,7 +65,7 @@ src/js/
   utils.js            $, $$, wait, reduced-motion flag, audio + beep, safe localStorage
   loader.js hero.js cursor.js reveal.js heatmap.js projects.js booth.js
   gallery.js reel.js fpv.js trails.js piano.js game.js eggs.js terminal.js
-  scene3d.js          hero 3D point cloud (three.js, lazy-loaded): laptop → camera → drone → ridge → piano
+  scene3d.js          hero 3D: the laptop "build" film (code types, compiles, ✓) behind the name
   lens3d.js           "Five lenses" 3D films: code compiles, shutter + print, FPV run, summit climb, arpeggio
   pointkit.js         point-sampling helpers shared by both
 ```

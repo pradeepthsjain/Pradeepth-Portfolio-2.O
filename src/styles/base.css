@@ -133,6 +133,4 @@ section{position:relative;padding:clamp(90px,14vh,160px) clamp(18px,6vw,90px)}
 .hero .vf,.hero .focus-box{z-index:1}
 .vf .hud .subj{color:var(--amber)}
 .vf .hud .subj:empty{display:none}
-.vf .hud .subj::after{content:" · click to switch";color:var(--dim)}
-@media(hover:none){.vf .hud .subj::after{content:" · tap"}}
 .hero .sub,.hero .lead{text-shadow:0 0 14px var(--ink),0 0 4px var(--ink)}

@@ -15,16 +15,17 @@ import {
 import { $$, reduce } from './utils.js';
 import { R, rr, seg, boxEdge, boxFace, ring, tube, build } from './pointkit.js';
 
-const N = 3000, TAU = Math.PI * 2;
+export const N = 3000;
+const TAU = Math.PI * 2;
 const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
-const sm = v => { v = c01(v); return v * v * (3 - 2 * v) };
-const lerp = (a, b, t) => a + (b - a) * t;
+export const sm = v => { v = c01(v); return v * v * (3 - 2 * v) };
+export const lerp = (a, b, t) => a + (b - a) * t;
 const fade = (t, a, b, f = .3) => c01((t - a) / f) * c01((b - t) / f);   // in at a, out at b
 const backOut = x => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2;
 
 /* ---------- frame writer: each film calls put() for every point, every frame ---------- */
 let P, A, C, k = 0;
-const begin = (p, a, c) => { P = p; A = a; C = c; k = 0 };
+export const begin = (p, a, c) => { P = p; A = a; C = c; k = 0 };
 const put = (x, y, z, a = 1, c = 0) => {
   if (k >= N) return;
   const j = k * 3; P[j] = x; P[j + 1] = y; P[j + 2] = z; A[k] = a; C[k] = c; k++;
@@ -41,7 +42,7 @@ const rect = (n, x0, y0, x1, y1) => {                // n points on a rectangle 
 };
 
 /* =================================================================== 01 CODE */
-function codeFilm() {
+export function codeFilm() {
   const tilt = -.3, hy = -.6, hz = -.72, ct = Math.cos(tilt), st = Math.sin(tilt);
   const S = (x, y) => [x, hy + ct * y, hz + st * y];          // screen space → world
   const bezel = () => { const e = R() * 4 | 0, t = rr(-1, 1); return e < 2 ? S(t * 1.25, e ? 1.6 : 0) : S(e === 2 ? -1.25 : 1.25, (t + 1) * .8) };
@@ -307,7 +308,7 @@ function keysFilm() {
 }
 
 /* ---------- shader ---------- */
-const vert = /* glsl */`
+export const vert = /* glsl */`
   attribute float aA, aC, aR;
   uniform float uSize, uPR, uD;
   varying float vA, vC, vDepth;
@@ -317,7 +318,7 @@ const vert = /* glsl */`
     gl_PointSize = uSize * uPR * (.7 + aR * .8) / -mv.z;
     vA = aA; vC = aC; vDepth = clamp((-mv.z - uD + 1.5) / 3.5, 0., 1.);
   }`;
-const frag = /* glsl */`
+export const frag = /* glsl */`
   uniform vec3 uCream, uAmber; uniform float uAlpha;
   varying float vA, vC, vDepth;
   void main(){
