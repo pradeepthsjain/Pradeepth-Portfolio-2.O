@@ -2,7 +2,7 @@
    TERMINAL — press "/" anywhere
    History ↑↓, Tab autocomplete, Esc to close
    ========================================================= */
-import { $, esc, beep } from './utils.js';
+import { $, esc, beep, reduce } from './utils.js';
 import { egg, EGGS, foundEggs } from './eggs.js';
 import { flash } from './booth.js';
 import { email, socials, projects, terminal as T } from '../data/content.js';
@@ -10,14 +10,51 @@ import { email, socials, projects, terminal as T } from '../data/content.js';
 /* other keyboard handlers (piano, game, konami) check this so typing here doesn't trigger them */
 export function termOpen() { return document.body.classList.contains('term-open') }
 
-let tout, tin, hist = [], hi = 0, booted = false;
+let tout, tin, win, tcaret, measure, hist = [], hi = 0, booted = false, minimised = false, typingT;
 
 function out(html, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; tout.appendChild(d); tout.scrollTop = tout.scrollHeight }
+
+/* ---------- smooth block caret ---------- */
+function moveCaret() {
+  const i = tin.selectionStart ?? tin.value.length;
+  measure.textContent = tin.value.slice(0, i);
+  tcaret.style.transform = `translateX(${measure.offsetWidth - tin.scrollLeft}px)`;
+}
+function typing() {   // solid while typing, blinks again when idle (like macOS Terminal)
+  tcaret.classList.add('typing'); clearTimeout(typingT);
+  typingT = setTimeout(() => tcaret.classList.remove('typing'), 600);
+}
+
+/* ---------- window: genie-ish move between the window and the nav >_ button ---------- */
+const EASE = 'cubic-bezier(.7,0,.2,1)';
+function toButton() {
+  const b = $('#tbtn').getBoundingClientRect(), w = win.getBoundingClientRect();
+  return `translate(${b.left + b.width / 2 - (w.left + w.width / 2)}px,${b.top + b.height / 2 - (w.top + w.height / 2)}px) scale(.05)`;
+}
+function hideTerm() { document.body.classList.remove('term-open'); $('#term').setAttribute('aria-hidden', 'true'); tin.blur() }
+
+function minimise() {
+  if (!termOpen() || minimised) return;
+  minimised = true; $('#tbtn').classList.add('has-session'); document.body.classList.add('term-min');
+  if (reduce) return hideTerm();
+  const a = win.animate([{ transform: 'none', opacity: 1 }, { transform: toButton(), opacity: .15 }], { duration: 480, easing: EASE, fill: 'forwards' });
+  a.onfinish = () => { hideTerm(); setTimeout(() => a.cancel(), 320) };   // cancel after the overlay has faded
+}
+function toggleMax() { win.classList.toggle('max'); setTimeout(moveCaret, 520) }
+/* red light: close the window and end the session (output cleared, history kept) */
+function closeSession() {
+  hideTerm(); minimised = false; $('#tbtn').classList.remove('has-session');
+  setTimeout(() => { tout.innerHTML = ''; booted = false; win.classList.remove('max') }, 320);
+}
+
 function openTerm() {
+  const wasMin = minimised;
+  minimised = false; $('#tbtn').classList.remove('has-session'); document.body.classList.remove('term-min');
   document.body.classList.add('term-open'); $('#term').setAttribute('aria-hidden', 'false');
+  if (wasMin && !reduce) win.animate([{ transform: toButton(), opacity: .15 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: EASE });
   if (!booted) {
     booted = true;
-    out(`<span class="k">
+    out(`<span class="k tlogo">
  ┌─┐┬─┐┌─┐┌┬┐┌─┐┌─┐┌─┐┌┬┐┬ ┬
  ├─┘├┬┘├─┤ ││├┤ ├┤ ├─┘ │ ├─┤
  ┴  ┴└─┴ ┴─┴┘└─┘└─┘┴   ┴ ┴ ┴</span>
@@ -25,9 +62,9 @@ function openTerm() {
 Type <span class="s">help</span> to see what I can do. <span class="d">↑↓ history · Tab autocomplete · Esc close</span>
 `);
   }
-  setTimeout(() => tin.focus(), 50);
+  setTimeout(() => { tin.focus(); moveCaret() }, 50);
 }
-function closeTerm() { document.body.classList.remove('term-open'); $('#term').setAttribute('aria-hidden', 'true'); tin.blur() }
+const closeTerm = hideTerm;   // Esc, backdrop click, `exit` — hide, keep the session
 const go = id => { closeTerm(); setTimeout(() => document.querySelector(id).scrollIntoView({ behavior: 'smooth' }), 250) };
 
 const mail = `<a href="mailto:${email}">${email}</a>`;
@@ -110,8 +147,13 @@ function run(line) {
 
 /* register after piano/game/eggs so their keydown handlers see the terminal state first (Esc ordering) */
 export function initTerminal() {
-  tout = $('#tout'); tin = $('#tin');
-  $('#tform').addEventListener('submit', e => { e.preventDefault(); const v = tin.value; tin.value = ''; run(v) });
+  tout = $('#tout'); tin = $('#tin'); win = $('#term .win'); tcaret = $('.tcaret'); measure = $('.tmeasure');
+  $('#tform').addEventListener('submit', e => { e.preventDefault(); const v = tin.value; tin.value = ''; moveCaret(); run(v) });
+  tin.addEventListener('input', () => { moveCaret(); typing() });
+  ['click', 'focus', 'select', 'scroll'].forEach(ev => tin.addEventListener(ev, moveCaret));
+  document.addEventListener('selectionchange', () => { if (document.activeElement === tin) moveCaret() });
+  tin.addEventListener('keydown', () => { typing(); requestAnimationFrame(moveCaret) });
+  tout.addEventListener('click', () => { if (!getSelection().toString()) tin.focus() });   // click anywhere to type
   tin.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) tin.value = hist[--hi] }
     else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); tin.value = hist[hi] || '' }
@@ -126,6 +168,9 @@ export function initTerminal() {
   });
   $('#tbtn').addEventListener('click', openTerm);
   $('#heroTerm').addEventListener('click', openTerm);
-  $('#tclose').addEventListener('click', closeTerm);
+  $('#tclose').addEventListener('click', closeSession);
+  $('#tmin').addEventListener('click', minimise);
+  $('#tmax').addEventListener('click', toggleMax);
+  $('#tbar').addEventListener('dblclick', e => { if (!e.target.closest('.lights')) toggleMax() });   // macOS: double-click title bar to zoom
   $('#term').addEventListener('click', e => { if (e.target.id === 'term') closeTerm() });
 }

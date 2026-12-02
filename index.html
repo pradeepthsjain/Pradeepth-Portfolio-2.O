@@ -261,9 +261,16 @@
 
 <!-- Terminal overlay -->
 <div id="term" aria-hidden="true"><div class="win">
-  <div class="bar"><i id="tclose" title="close"></i><i></i><i></i><span class="mono">guest@pradeepth.dev — zsh</span></div>
+  <div class="bar" id="tbar">
+    <div class="lights">
+      <button type="button" class="l-close" id="tclose" title="Close (ends session)" aria-label="Close terminal"><svg viewBox="0 0 8 8"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button>
+      <button type="button" class="l-min" id="tmin" title="Minimise" aria-label="Minimise terminal"><svg viewBox="0 0 8 8"><path d="M1.2 4h5.6"/></svg></button>
+      <button type="button" class="l-max" id="tmax" title="Zoom" aria-label="Maximise terminal"><svg viewBox="0 0 8 8"><path d="M1.5 1.5h3.6L1.5 5.1zM6.5 6.5H2.9L6.5 2.9z"/></svg></button>
+    </div>
+    <span class="title">guest — <b>-zsh</b> — pradeepth.dev</span>
+  </div>
   <div id="tout"></div>
-  <form id="tform" autocomplete="off"><label>guest@pradeepth:~$</label><input id="tin" spellcheck="false" autocapitalize="off" aria-label="terminal input"></form>
+  <form id="tform" autocomplete="off"><label for="tin">guest@pradeepth:~$</label><div class="tline"><input id="tin" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="terminal input"><span class="tcaret" aria-hidden="true"></span><span class="tmeasure" aria-hidden="true"></span></div></form>
 </div></div>
 <!-- Easter-egg UI -->
 <div id="toast"><div class="ic">★</div><div><b id="toastT">SECRET FOUND</b><span id="toastM"></span></div></div>
