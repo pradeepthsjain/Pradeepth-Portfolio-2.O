@@ -4,9 +4,10 @@ import { $, $$ } from './utils.js';
 let roles = [], ri = 0, roleEl;
 const glyph = '!<>-_\\/[]{}—=+*^?#01';
 
-export function initHero(roleList) {
+export function initHero(roleList, stack = []) {
   roles = roleList; roleEl = $('#role');
   roleEl.textContent = roles[0];
+  $('#heroStack').innerHTML = stack.map((s, i) => `<span${i ? ' class="d"' : ''}>${s}</span>`).join('');
 
   // split name into letters (hidden until intro)
   const nameEl = $('#name');
@@ -31,6 +32,7 @@ export function intro() {
   $$('#name .ch').forEach((c, i) => c.animate(
     [{ transform: 'translateY(110%)', opacity: 0 }, { transform: 'none', opacity: 1 }],
     { duration: 1100, delay: i * 55, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }));
+  setTimeout(() => $('.hero').classList.add('ready'), 500);   // eyebrow, lead + buttons fade in
   setTimeout(cycle, 2200);
 }
 

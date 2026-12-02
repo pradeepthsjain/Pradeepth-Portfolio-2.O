@@ -125,6 +125,7 @@ export function initTerminal() {
     else if (e.key === 'Escape' && termOpen()) closeTerm();
   });
   $('#tbtn').addEventListener('click', openTerm);
+  $('#heroTerm').addEventListener('click', openTerm);
   $('#tclose').addEventListener('click', closeTerm);
   $('#term').addEventListener('click', e => { if (e.target.id === 'term') closeTerm() });
 }

@@ -23,8 +23,10 @@ export const socials = [
 export const githubUser = 'your-github-username';      // EDIT
 
 /* ---------- Hero ---------- */
-// Rotates after "I …"
-export const roles = ['write software', 'shoot photographs', 'direct the camera', 'fly FPV drones', 'play the piano', 'build photobooths'];
+// Rotates after "I build …"
+export const roles = ['desktop apps', 'Flutter apps', 'backends & APIs', 'automation pipelines', 'photobooth software', 'kiosk systems'];
+// Tech stack shown in the bottom-left of the hero viewfinder
+export const heroStack = ['Flutter', 'Python', 'Node.js', 'C#', 'Windows'];
 
 /* ---------- Code section: typing terminal ---------- */
 // [class, text] — class: 'p' prompt (cyan), 's' green, 'k' amber, '' plain

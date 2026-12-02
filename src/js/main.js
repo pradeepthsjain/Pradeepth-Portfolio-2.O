@@ -34,7 +34,7 @@ renderContact(content);
 $('#yr').textContent = new Date().getFullYear();
 
 // 2. sections
-initHero(content.roles);
+initHero(content.roles, content.heroStack);
 initLoader(intro);
 initCursor();
 initReveal();
