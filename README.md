@@ -31,6 +31,7 @@ Almost all text you'll want to change is in **`src/data/content.js`**, so you do
 | Project cards (+ their one-liners in the terminal's `projects`) | `projects` |
 | Photography gallery | `photos` |
 | Cinematography reel | `reel` |
+| Treks in the Trails section (+ terminal `treks`); add `profile: [...]` for a real elevation profile from a GPX | `treks` |
 | Terminal command text (`whoami`, `about`, `skills`, …) | `terminal` |
 
 The bio, facts, section headings and booth copy are still plain HTML in `index.html`.

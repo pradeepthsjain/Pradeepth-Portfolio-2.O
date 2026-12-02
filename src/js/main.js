@@ -15,6 +15,7 @@ import { initBooth } from './booth.js';
 import { renderGallery } from './gallery.js';
 import { renderReel, initReel } from './reel.js';
 import { initFpv } from './fpv.js';
+import { initTrails } from './trails.js';
 import { initPiano } from './piano.js';
 import { initGame } from './game.js';
 import { initEggs } from './eggs.js';
@@ -45,6 +46,7 @@ initHeatmap(content.githubUser);
 initBooth();
 initReel();
 initFpv();
+initTrails(content.treks);
 
 // 3. keyboard-driven features (order matters, see top)
 initPiano();

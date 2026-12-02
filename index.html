@@ -32,6 +32,7 @@
     <li><a href="#work">Code</a></li>
     <li><a href="#booth">QuickTake</a></li>
     <li><a href="#lens">Lens</a></li>
+    <li><a href="#trails">Trails</a></li>
     <li><a href="#keys">Keys</a></li>
     <li><a href="#play">Play</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -74,7 +75,7 @@
 <section id="about">
   <div class="sec-head rv"><h2>Index</h2><span class="mono">Scene 01<br>The person behind the lens</span></div>
   <div class="about">
-    <p class="big rv">I'm a <em>software developer</em> who never put the camera down. I build the code, the machines and the moments in between — then go fly a drone, shoot a film, or sit at the piano when the day gets <em>boring</em>.</p>
+    <p class="big rv">I'm a <em>software developer</em> who never put the camera down. I build the code, the machines and the moments in between — then go chase a ridge line, fly a drone, shoot a film, or sit at the piano when the day gets <em>boring</em>.</p>
     <div class="rv d2">
       <div class="facts">
         <div><span>Age</span><span>24</span></div>
@@ -82,7 +83,7 @@
         <div><span>Native</span><span>Mumbai</span></div>
         <div><span>Day job</span><span>Software & hardware</span></div>
         <div><span>Company</span><span>QuickTake Photobooth</span></div>
-        <div><span>Off-duty</span><span>Camera · Drone · Piano</span></div>
+        <div><span>Off-duty</span><span>Camera · Drone · Trails · Piano</span></div>
       </div>
       <div class="route mono"><span>BOM</span><div class="path"><i></i></div><span>BLR</span></div>
     </div>
@@ -91,7 +92,7 @@
 
 <!-- ============ DISCIPLINES ============ -->
 <section style="padding-top:0">
-  <div class="sec-head rv"><h2>Four <em>lenses</em></h2><span class="mono">Scene 02<br>Hover to focus</span></div>
+  <div class="sec-head rv"><h2>Five <em>lenses</em></h2><span class="mono">Scene 02<br>Hover to focus</span></div>
   <div class="disc rv d1">
     <div class="dc open"><div class="art art-code"></div>
       <span class="n">01 / CODE</span>
@@ -108,8 +109,13 @@
       <div><h3>Cinema & FPV</h3><p>Films with a story, and FPV drone shots that dive, bank and fly through places a crane never could.</p></div>
       <div class="tag"><span>Cinematography</span><span>FPV</span><span>Editing</span></div>
     </div>
+    <div class="dc"><div class="art art-topo"></div>
+      <span class="n">04 / TRAILS</span>
+      <div><h3>Trekking</h3><p>Ridges, forts and summits — the Sahyadris from my Mumbai days, the Western Ghats from Bangalore. No network, a camera in the bag, and the clearest thinking I do all month.</p></div>
+      <div class="tag"><span>Sahyadri</span><span>Western Ghats</span><span>Summits</span></div>
+    </div>
     <div class="dc"><div class="art art-keys"></div>
-      <span class="n">04 / KEYS</span>
+      <span class="n">05 / KEYS</span>
       <div><h3>Piano</h3><p>When I'm bored, I play. No setlist, no audience — just figuring out melodies by ear. You can try it further down.</p></div>
       <div class="tag"><span>By ear</span><span>Improvisation</span></div>
     </div>
@@ -217,9 +223,37 @@
   </div>
 </section>
 
+<!-- ============ TRAILS ============ -->
+<section id="trails">
+  <div class="sec-head rv"><h2>Above the <em>treeline</em></h2><span class="mono">Scene 08<br>Trekking · trace the trail</span></div>
+  <div class="trails">
+    <div class="rv">
+      <h3>Boots on. <em>Signal off.</em></h3>
+      <p class="intro">When the screen gets too bright, I go find a ridge. The Sahyadris from my Mumbai days, the Western Ghats now that I'm in Bangalore — a backpack, a camera, and no network for a day or two.</p>
+      <div class="tstats mono" id="tstats"></div>
+      <!-- Treks are rendered from src/data/content.js → treks -->
+      <div class="treks" id="treks" role="tablist" aria-label="Treks"></div>
+    </div>
+    <div class="elev-wrap rv d1" id="elevWrap">
+      <svg class="elev" id="elev" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-label="Elevation profile">
+        <defs><linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".32"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></linearGradient></defs>
+        <g class="topo" id="topo"></g><g class="grid" id="egrid"></g>
+        <path class="area" id="earea"/><path class="line" id="eline"/>
+        <g class="peak" id="epeak"><path d="M-5 0 L0 -8 L5 0 Z"/><text y="-13" text-anchor="middle"></text></g>
+        <g class="mk" id="emk"><line class="mk-v" y1="0" y2="0"/><circle r="5"/></g>
+      </svg>
+      <div class="ro mono" id="ero"><b id="eAlt">—</b><span id="eKm">—</span><span id="eGrade">—</span></div>
+      <div class="ehud mono">
+        <span class="bl"><b class="fix"></b>GPS<i id="eRegion"></i></span>
+        <span class="br"><i id="eIdx">TREK 01/01</i> · <i id="eYear"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PIANO ============ -->
 <section class="keys-sec" id="keys">
-  <div class="sec-head rv"><h2>When I'm <em>bored</em></h2><span class="mono">Scene 08<br>Playable · use mouse or keyboard</span></div>
+  <div class="sec-head rv"><h2>When I'm <em>bored</em></h2><span class="mono">Scene 09<br>Playable · use mouse or keyboard</span></div>
   <div class="keys-intro rv"><p>I play the piano when there's nothing to build. Your turn — click the keys, or type <span class="mono" style="color:var(--paper)">A S D F G H J K</span> (black keys on <span class="mono" style="color:var(--paper)">W E T Y U O P</span>).</p></div>
   <div class="rv d1">
     <div class="roll" id="roll"></div>
@@ -230,7 +264,7 @@
 
 <!-- ============ GAME ============ -->
 <section id="play">
-  <div class="sec-head rv"><h2>Insert <em>coin</em></h2><span class="mono">Scene 09<br>Because I love games</span></div>
+  <div class="sec-head rv"><h2>Insert <em>coin</em></h2><span class="mono">Scene 10<br>Because I love games</span></div>
   <div class="game-wrap">
     <div class="rv">
       <h3>Gate <em>Run</em></h3>

@@ -5,7 +5,7 @@
 import { $, esc, beep, reduce } from './utils.js';
 import { egg, EGGS, foundEggs } from './eggs.js';
 import { flash } from './booth.js';
-import { email, socials, projects, terminal as T } from '../data/content.js';
+import { email, socials, projects, treks, terminal as T } from '../data/content.js';
 
 /* other keyboard handlers (piano, game, konami) check this so typing here doesn't trigger them */
 export function termOpen() { return document.body.classList.contains('term-open') }
@@ -78,11 +78,12 @@ const CMDS = {
   <span class="s">projects</span>    software I've shipped
   <span class="s">quicktake</span>   my photobooth company
   <span class="s">hobbies</span>     what I do off the clock
+  <span class="s">treks</span>       trails I've walked
   <span class="s">hire</span>        work with me
   <span class="s">contact</span>     how to reach me
   <span class="s">play</span>        launch Gate Run
   <span class="s">piano</span>       go to the piano
-  <span class="s">goto</span> &lt;x&gt;   jump to: about, code, booth, lens, reel, fpv, keys, play, contact
+  <span class="s">goto</span> &lt;x&gt;   jump to: about, code, booth, lens, reel, fpv, trails, keys, play, contact
   <span class="s">secrets</span>     easter-egg progress
   <span class="s">ls</span> · <span class="s">cat</span> · <span class="s">date</span> · <span class="s">echo</span> · <span class="s">history</span> · <span class="s">clear</span> · <span class="s">exit</span>
 <span class="d">…and a few commands that aren't on this list.</span>`,
@@ -93,6 +94,9 @@ const CMDS = {
     `<span class="s">${p.code.replace('—', '-')}</span> ${p.term.name.padEnd(20)}${p.term.line}${p.wip ? ' <span class="k">[wip]</span>' : ''}`
   ).join('\n') + `\n<span class="d">run 'goto code' to see them</span>`,
   quicktake: () => T.quicktake,
+  treks: () => treks.map((k, i) =>
+    `<span class="s">${String(i + 1).padStart(2, '0')}</span> ${k.name.padEnd(18)}<span class="k">${(k.summit.toLocaleString('en-IN') + ' m').padStart(8)}</span>  ${(k.km + ' km').padStart(7)}  <span class="d">${k.year || ''}</span>`
+  ).join('\n') + `\n<span class="d">highest: ${treks.reduce((a, k) => k.summit > a.summit ? k : a).name} · run 'goto trails' to trace them</span>`,
   hobbies: () => T.hobbies,
   hire: () => `${T.hire}  →  ${mail}`,
   contact: () => [`${'email'.padEnd(10)}${mail}`, ...socials.filter(s => s.terminal).map(s =>
@@ -100,7 +104,7 @@ const CMDS = {
   play: () => { go('#play'); return 'launching Gate Run… press Space to arm.' },
   piano: () => { go('#keys'); return 'opening the piano lid…' },
   goto: a => {
-    const map = { about: '#about', index: '#about', code: '#work', work: '#work', booth: '#booth', quicktake: '#booth', lens: '#lens', photos: '#lens', reel: '#reel', fpv: '#fpv', keys: '#keys', piano: '#keys', play: '#play', game: '#play', contact: '#contact', top: '#top' };
+    const map = { about: '#about', index: '#about', code: '#work', work: '#work', booth: '#booth', quicktake: '#booth', lens: '#lens', photos: '#lens', reel: '#reel', fpv: '#fpv', trails: '#trails', treks: '#trails', trek: '#trails', keys: '#keys', piano: '#keys', play: '#play', game: '#play', contact: '#contact', top: '#top' };
     if (!map[a]) return `<span class="e">goto: unknown section '${esc(a || '')}'</span>`; go(map[a]); return `→ ${a}`
   },
   secrets: () => {
@@ -108,7 +112,7 @@ const CMDS = {
     const lines = Object.entries(EGGS).map(([k, [n]]) => found.includes(k) ? `<span class="s">[✓]</span> ${n}` : `<span class="d">[ ] ???</span>`);
     return `${found.length}/5 secrets found\n` + lines.join('\n') + `\n<span class="d">hints: old-school cheat codes · press record like you mean it · the happiest chord · caffeine · fly far</span>`
   },
-  ls: () => `<span class="k">projects/</span>  <span class="k">photos/</span>  <span class="k">reels/</span>  resume.txt  secrets.txt  .coffee`,
+  ls: () => `<span class="k">projects/</span>  <span class="k">photos/</span>  <span class="k">reels/</span>  <span class="k">trails/</span>  resume.txt  secrets.txt  .coffee`,
   cat: a => a === 'resume.txt' ? CMDS.whoami() + '\n\n' + CMDS.skills()
     : a === 'secrets.txt' ? `<span class="e">cat: secrets.txt: Permission denied</span> <span class="d">(try 'secrets')</span>`
     : a === '.coffee' ? `☕ empty. try: sudo make coffee`
@@ -133,7 +137,7 @@ const CMDS = {
   matrix: () => `<span class="s">wake up, neo…</span>`,
   cheese: () => { closeTerm(); setTimeout(() => { flash(500); beep(1320, .12) }, 300); return null },
 };
-const VISIBLE = ['help', 'whoami', 'about', 'skills', 'projects', 'quicktake', 'hobbies', 'hire', 'contact', 'play', 'piano', 'goto', 'secrets', 'ls', 'cat', 'date', 'echo', 'history', 'clear', 'exit'];
+const VISIBLE = ['help', 'whoami', 'about', 'skills', 'projects', 'quicktake', 'hobbies', 'treks', 'hire', 'contact', 'play', 'piano', 'goto', 'secrets', 'ls', 'cat', 'date', 'echo', 'history', 'clear', 'exit'];
 
 function run(line) {
   out(`<span class="p">guest@pradeepth:~$</span> ${esc(line)}`);

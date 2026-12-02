@@ -101,11 +101,24 @@ export const reel = [
   { title: 'Booth BTS',      clip: 'reel/06.mp4', placeholder: 'f6', label: 'Reel 06', duration: '00:01:02' },
 ];
 
+/* ---------- Trekking ---------- */
+// ⚠ SAMPLE ENTRIES — replace with the treks you've actually done.
+// start / summit = altitude in metres at the trailhead / top, km = trail distance to the summit.
+// The elevation profile is generated from these numbers. For a real profile, add
+//   profile: [600, 640, 710, …, 1646]   // elevations (m) sampled evenly along the trail, e.g. from a GPX export
+export const treks = [
+  { name: 'Kalsubai',         region: 'Sahyadri · Maharashtra',  start: 600, summit: 1646, km: 6.5, year: 2022, note: 'The highest point in Maharashtra.' },
+  { name: 'Harishchandragad', region: 'Sahyadri · Maharashtra',  start: 700, summit: 1424, km: 9,   year: 2023, note: 'Konkan Kada at sunrise.' },
+  { name: 'Skandagiri',       region: 'Chikkaballapur · Karnataka', start: 900, summit: 1450, km: 4.5, year: 2024, note: 'Night climb, sunrise above the clouds.' },
+  { name: 'Kudremukh',        region: 'Western Ghats · Karnataka', start: 800, summit: 1894, km: 10,  year: 2025, note: 'Rolling grassland all the way up.' },
+  { name: 'Kumara Parvatha',  region: 'Western Ghats · Karnataka', start: 150, summit: 1712, km: 11,  year: 2025, note: 'The toughest one so far.' },
+];
+
 /* ---------- Terminal (press "/") ---------- */
 // (HTML) Output of each command. hire/contact/projects are built from the data above.
 export const terminal = {
   whoami: `pradeepth — 24 · software developer · Bangalore <span class="d">(native: Mumbai)</span>
-founder @ QuickTake Photobooth · photographer · cinematographer · FPV pilot · pianist`,
+founder @ QuickTake Photobooth · photographer · cinematographer · FPV pilot · trekker · pianist`,
   about: `I build software end-to-end — apps, backends, hardware integrations.
 I also build the photobooth machines that run that software, through QuickTake.
 When I'm not coding I'm behind a camera, flying FPV, or at the piano.`,
@@ -115,7 +128,7 @@ When I'm not coding I'm behind a camera, flying FPV, or at the piano.`,
 <span class="k">craft</span>    photography · cinematography · colour · FPV`,
   quicktake: `QuickTake Photobooth — booth structures, photobooth software & complete setups.
 100+ clients across India. <span class="d">run 'goto booth' (try the button there)</span>`,
-  hobbies: `📷 photography   🎬 cinematography   🛸 FPV drones   🎹 piano   🎮 games`,
+  hobbies: `📷 photography   🎬 cinematography   🛸 FPV drones   🥾 trekking   🎹 piano   🎮 games`,
   hire: `<span class="s">✓ available for freelance</span> — custom software, built to your requirement.
 Send the idea, I'll send back a scope.`,
 };

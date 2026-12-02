@@ -28,6 +28,7 @@
 .art-code::after{content:"{ }";position:absolute;right:-10px;bottom:-40px;font:italic 260px var(--serif);color:rgba(127,224,214,.08)}
 .art-lens{background:radial-gradient(circle at 70% 60%,rgba(255,181,71,.22),transparent 45%),radial-gradient(circle at 70% 60%,transparent 90px,rgba(255,181,71,.12) 91px,transparent 93px),radial-gradient(circle at 70% 60%,transparent 140px,rgba(255,181,71,.08) 141px,transparent 143px)}
 .art-motion{background:repeating-linear-gradient(90deg,transparent 0 44px,rgba(236,230,218,.05) 44px 46px),linear-gradient(180deg,transparent 60%,rgba(255,59,31,.15))}
+.art-topo{background:repeating-radial-gradient(ellipse 140% 90% at 78% 28%,transparent 0 20px,rgba(127,224,214,.09) 20px 21px),radial-gradient(circle at 78% 28%,rgba(127,224,214,.12),transparent 40%)}
 .art-keys{background:repeating-linear-gradient(90deg,rgba(236,230,218,.07) 0 38px,transparent 38px 40px);mask:linear-gradient(transparent 50%,#000)}
 .dc .tag{display:flex;flex-wrap:wrap;gap:6px}
 .dc .tag span{font:10px var(--mono);letter-spacing:.1em;border:1px solid var(--line);padding:5px 8px;border-radius:99px;color:var(--dim)}
@@ -207,3 +208,51 @@
 .links a{border:1px solid var(--line);padding:14px 22px;border-radius:99px;font-size:15px;transition:.4s var(--ease)}
 .links a:hover{background:var(--paper);color:var(--ink)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px clamp(18px,6vw,90px);border-top:1px solid var(--line);color:var(--dim)}
+
+/* ---------- TRAILS (GPS elevation profile) ---------- */
+.trails{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,5vw,80px);align-items:start}
+.trails h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:.95}
+.trails .intro{color:var(--dim);font-size:17px;line-height:1.6;margin-top:20px;max-width:44ch}
+.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.tstats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1;letter-spacing:0;text-transform:none;color:var(--paper)}
+.tstats b small{font:11px var(--mono);color:var(--dim);margin-left:3px}
+.tstats span{font-size:10px;color:var(--dim)}
+.treks{margin-top:30px;border-top:1px solid var(--line)}
+.trek{width:100%;display:grid;grid-template-columns:30px 1fr auto 62px;gap:14px;align-items:center;padding:14px 6px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--dim);text-align:left;transition:color .3s,padding .5s var(--ease),background .3s}
+.trek .i,.trek .al,.trek .km{font:11px var(--mono);letter-spacing:.1em}
+.trek .km{text-align:right}
+.trek .nm{font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.1;color:var(--paper);opacity:.6;transition:opacity .3s}
+.trek .nm small{display:block;font:12px var(--sans);color:var(--dim);margin-top:4px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.trek:hover .nm,.trek.on .nm{opacity:1}
+.trek.on{color:var(--paper);padding-left:14px;background:linear-gradient(90deg,rgba(255,181,71,.06),transparent 70%)}
+.trek.on .i{color:var(--rec)}
+.trek.on .nm small{max-height:3em;opacity:1}
+.elev-wrap{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(circle at 74% 30%,rgba(127,224,214,.05),transparent 55%),var(--ink-2)}
+.elev{display:block;width:100%;height:auto}
+.elev .topo path{fill:none;stroke:rgba(127,224,214,.07);stroke-width:1}
+.elev .grid line{stroke:var(--line);stroke-dasharray:2 5}
+.elev text{font:9px var(--mono);letter-spacing:.08em;fill:var(--dim)}
+.elev .line{fill:none;stroke:var(--amber);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,181,71,.35))}
+.elev .area{fill:url(#elevFill)}
+.elev .peak path{fill:var(--paper)}
+.elev .peak text{fill:var(--paper);font-size:9.5px}
+.elev .mk-v{stroke:rgba(236,230,218,.35);stroke-dasharray:3 3}
+.elev .mk circle{fill:var(--rec);stroke:var(--paper);stroke-width:2}
+.ro{position:absolute;top:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:7px 11px;border-radius:5px;background:rgba(11,11,10,.78);border:1px solid var(--line);color:var(--dim);font-size:10px;white-space:nowrap;pointer-events:none;transition:left .12s linear}
+.ro b{color:var(--paper);font-weight:600}
+.ehud span{position:absolute;font-size:9.5px;color:var(--dim);pointer-events:none}
+.ehud i{font-style:normal}
+.ehud .br{right:14px}
+.ehud .bl{left:14px;top:12px}.ehud .br{top:12px}
+.elev-wrap::after{content:"◇ TRACE THE TRAIL ◇";position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.14em;color:rgba(236,230,218,.35);pointer-events:none;transition:opacity .4s}
+.elev-wrap.tracing::after{opacity:0}
+.fix{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6fdc8c;margin-right:7px;vertical-align:1px;animation:blink 1.6s infinite}
+@media(max-width:900px){.trails{grid-template-columns:1fr}.elev-wrap{order:-1}}
+@media(max-width:600px){.tstats{grid-template-columns:repeat(2,1fr)}.trek{grid-template-columns:24px 1fr auto;gap:10px}.trek .km{display:none}.ro{font-size:9px;gap:7px}}
+@media(min-width:901px){.elev-wrap{position:sticky;top:96px}}
+@media(max-width:600px){
+  .elev text{font-size:13px}.elev .peak text{display:none}
+  .ehud #eRegion{display:none}
+  .elev-wrap::after{content:"◇ DRAG TO TRACE ◇";bottom:26px}
+}
