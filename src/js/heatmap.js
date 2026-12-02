@@ -30,9 +30,13 @@ export async function initHeatmap(user) {
     days.map(d => `<i data-l="${d.level}" data-c="${d.count}" data-d="${d.date}"></i>`).join('');
   // months row
   const months = $('#ghMonths'); let lastM = -1, html = '';
+  const monthAt = col => new Date(days[Math.min(days.length - 1, Math.max(0, col * 7 - first))].date + 'T00:00:00').getMonth();
   for (let col = 0; col * 7 - first < days.length; col++) {
-    const d = days[Math.max(0, col * 7 - first)], m = new Date(d.date + 'T00:00:00').getMonth();
-    html += `<span>${m !== lastM && col * 7 - first + 7 <= days.length ? new Date(d.date).toLocaleString('en', { month: 'short' }) : ''}</span>`; lastM = m;
+    const m = monthAt(col);
+    // label a month only if it spans ≥3 columns, so a sliver at the edge doesn't collide with the next label ("NovDec")
+    const show = m !== lastM && col * 7 - first + 7 <= days.length && monthAt(col + 2) === m;
+    html += `<span>${show ? new Date(2000, m, 1).toLocaleString('en', { month: 'short' }) : ''}</span>`;
+    lastM = m;
   }
   months.innerHTML = html;
   // stats

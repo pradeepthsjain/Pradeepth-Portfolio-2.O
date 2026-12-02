@@ -11,7 +11,7 @@ export const email = 'hello@yourdomain.com';            // EDIT
 
 // Contact-section buttons, in order. `terminal: true` also lists it in the terminal's `contact` command.
 export const socials = [
-  { label: 'GitHub',    url: 'https://github.com/',    terminal: true },   // EDIT
+  { label: 'GitHub',    url: 'https://github.com/pradeepthsjain', terminal: true },
   { label: 'Instagram', url: 'https://instagram.com/', terminal: true },   // EDIT
   { label: 'YouTube',   url: 'https://youtube.com/' },                     // EDIT
   { label: 'LinkedIn',  url: 'https://linkedin.com/' },                    // EDIT
@@ -20,7 +20,7 @@ export const socials = [
 
 /* ---------- GitHub heatmap ---------- */
 // Leave as 'your-github-username' to show demo data.
-export const githubUser = 'your-github-username';      // EDIT
+export const githubUser = 'pradeepthsjain';
 
 /* ---------- Hero ---------- */
 // Rotates after "I build …"
