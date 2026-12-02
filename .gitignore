@@ -1,0 +1,27 @@
+# Project notes (keep out of the repo)
+PROMPT.md
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code local settings
+.claude/
+
+# Logs and temp files
+*.log
+*.tmp
+.cache/
+
+# Node (in case tooling is added later)
+node_modules/
+dist/
+.env
+.env.*
