@@ -48,6 +48,17 @@ initReel();
 initFpv();
 initTrails(content.treks);
 
+// 3D hero subject: three.js loads as its own chunk once the browser is idle, so it never delays first paint
+const load3D = () => import('./scene3d.js').then(m => m.initHero3D()).catch(() => {});
+'requestIdleCallback' in window ? requestIdleCallback(load3D, { timeout: 1500 }) : setTimeout(load3D, 600);
+// the five lens cards' 3D films load when that section comes near the viewport
+const discIO = new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return;
+  discIO.disconnect();
+  import('./lens3d.js').then(m => m.initLens3D()).catch(() => {});
+}, { rootMargin: '400px' });
+discIO.observe($('.disc'));
+
 // 3. keyboard-driven features (order matters, see top)
 initPiano();
 initGame();

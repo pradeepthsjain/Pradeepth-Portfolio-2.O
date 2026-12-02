@@ -1,7 +1,7 @@
 # Pradeepth — "Viewfinder" portfolio
 
 Personal site: developer · photographer · cinematographer · FPV pilot · pianist · founder of QuickTake Photobooth.
-Vanilla HTML/CSS/JS built with [Vite](https://vite.dev). No frameworks and no runtime dependencies, just Google Fonts.
+Vanilla HTML/CSS/JS built with [Vite](https://vite.dev). No frameworks. The only runtime dependency is [three.js](https://threejs.org) for the 3D point clouds (hero + the five lens cards), loaded lazily as its own chunk so it never delays first paint.
 
 ## Run
 
@@ -64,7 +64,10 @@ src/js/
   main.js             wires everything up (init order matters, see comments)
   utils.js            $, $$, wait, reduced-motion flag, audio + beep, safe localStorage
   loader.js hero.js cursor.js reveal.js heatmap.js projects.js booth.js
-  gallery.js reel.js fpv.js piano.js game.js eggs.js terminal.js
+  gallery.js reel.js fpv.js trails.js piano.js game.js eggs.js terminal.js
+  scene3d.js          hero 3D point cloud (three.js, lazy-loaded): laptop → camera → drone → ridge → piano
+  lens3d.js           "Five lenses" 3D films: code compiles, shutter + print, FPV run, summit climb, arpeggio
+  pointkit.js         point-sampling helpers shared by both
 ```
 
 Shared state is imported, not global: `termOpen()` comes from `terminal.js`, and `egg()` / `trackChord()` from `eggs.js`.
