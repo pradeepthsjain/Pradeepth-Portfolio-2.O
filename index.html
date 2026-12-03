@@ -16,11 +16,39 @@
 </head>
 <body>
 
-<div id="loader"><div class="ld">
-  <div class="fstop" id="fstop">f/22</div>
-  <div class="mono">Opening aperture · <span id="pct">0</span>%</div>
-  <div class="bar"><i id="lbar"></i></div>
-</div></div>
+<div id="loader">
+  <div class="lgrid" aria-hidden="true"></div>
+  <div class="ruler rx" aria-hidden="true"><i id="rxm"></i></div>
+  <div class="ruler ry" aria-hidden="true"><i id="rym"></i></div>
+  <div class="ld">
+    <svg class="mark" viewBox="0 0 220 220" aria-hidden="true">
+      <g class="bbox" id="lbbox">
+        <rect x="46" y="20" width="128" height="164"/>
+        <rect class="h" x="43" y="17" width="6" height="6"/><rect class="h" x="107" y="17" width="6" height="6"/><rect class="h" x="171" y="17" width="6" height="6"/>
+        <rect class="h" x="43" y="99" width="6" height="6"/><rect class="h" x="171" y="99" width="6" height="6"/>
+        <rect class="h" x="43" y="181" width="6" height="6"/><rect class="h" x="107" y="181" width="6" height="6"/><rect class="h" x="171" y="181" width="6" height="6"/>
+        <text x="110" y="204" text-anchor="middle">128 × 164</text>
+      </g>
+      <path class="fill" id="lfill" fill-rule="evenodd" d="M60 172V30h52c34 0 50 20 50 47s-16 47-50 47H84v48z M84 52h26c18 0 28 9 28 25s-10 25-28 25H84z"/>
+      <path class="stroke" id="lpath" d="M60 172V30h52c34 0 50 20 50 47s-16 47-50 47H84v48z"/>
+      <path class="stroke" id="lpath2" d="M84 52h26c18 0 28 9 28 25s-10 25-28 25H84z"/>
+      <g class="hnd" id="lhnd">
+        <line x1="162" y1="50" x2="162" y2="104"/><circle cx="162" cy="50" r="3"/><circle cx="162" cy="104" r="3"/>
+      </g>
+      <g class="anc" id="lanc">
+        <rect x="57" y="169" width="6" height="6"/><rect x="57" y="27" width="6" height="6"/>
+        <rect x="109" y="27" width="6" height="6"/><rect x="159" y="74" width="6" height="6"/>
+        <rect x="109" y="121" width="6" height="6"/><rect x="81" y="121" width="6" height="6"/>
+        <rect x="81" y="169" width="6" height="6"/>
+        <rect x="81" y="49" width="6" height="6"/><rect x="107" y="49" width="6" height="6"/>
+        <rect x="135" y="74" width="6" height="6"/><rect x="107" y="99" width="6" height="6"/>
+      </g>
+    </svg>
+    <div class="mono"><span id="lstep">Setting grid</span> · <span id="pct">0</span>%</div>
+    <p class="lmob mono"><span>Heads up</span>Best viewed on a laptop or desktop — some interactions are built for a mouse &amp; keyboard.</p>
+    <div class="sw" aria-hidden="true"><i style="--c:var(--paper)"></i><i style="--c:var(--rec)"></i><i style="--c:var(--amber)"></i><i style="--c:var(--cyan)"></i><i style="--c:var(--dim)"></i></div>
+  </div>
+</div>
 <div id="flash"></div>
 <div class="cur"><span></span><span></span><span></span><span></span></div>
 <div class="cur-dot"></div>

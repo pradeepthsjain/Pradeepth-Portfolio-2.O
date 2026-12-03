@@ -27,7 +27,7 @@ export function initHero(roleList, stack = []) {
   })();
 }
 
-/* called by the loader once the aperture is open */
+/* called by the loader once the artboard has expanded */
 export function intro() {
   $$('#name .ch').forEach((c, i) => c.animate(
     [{ transform: 'translateY(110%)', opacity: 0 }, { transform: 'none', opacity: 1 }],

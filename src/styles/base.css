@@ -26,15 +26,50 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-/* ---------- LOADER: aperture opening ---------- */
+/* ---------- LOADER: design artboard (pen tool → artboard expands) ---------- */
 #loader{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;
-  --r:0px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));
-  mask:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
-#loader .ld{text-align:center}
-#loader .fstop{font-family:var(--serif);font-size:clamp(64px,12vw,160px);font-style:italic;line-height:1}
-#loader .mono{color:var(--dim);margin-top:14px}
-#loader .bar{width:180px;height:1px;background:var(--line);margin:18px auto 0;position:relative;overflow:hidden}
-#loader .bar i{position:absolute;inset:0;background:var(--paper);transform-origin:left;transform:scaleX(0)}
+  --p:0;--w:0px;--h:0px;
+  /* two "outside the band" gradients, added together = everything except a centred rectangle */
+  -webkit-mask:linear-gradient(to right,#000 calc(50% - var(--w)),transparent calc(50% - var(--w)),transparent calc(50% + var(--w)),#000 calc(50% + var(--w))),
+               linear-gradient(to bottom,#000 calc(50% - var(--h)),transparent calc(50% - var(--h)),transparent calc(50% + var(--h)),#000 calc(50% + var(--h)));
+  mask:linear-gradient(to right,#000 calc(50% - var(--w)),transparent calc(50% - var(--w)),transparent calc(50% + var(--w)),#000 calc(50% + var(--w))),
+       linear-gradient(to bottom,#000 calc(50% - var(--h)),transparent calc(50% - var(--h)),transparent calc(50% + var(--h)),#000 calc(50% + var(--h)))}
+#loader .lgrid{position:absolute;inset:0;opacity:calc(var(--p) * .9);pointer-events:none;
+  background:repeating-linear-gradient(to right,transparent 0 calc((100% - 13 * 24px) / 12),rgba(127,224,214,.05) calc((100% - 13 * 24px) / 12) calc((100% - 13 * 24px) / 12 + 24px));
+  background-position:24px 0;
+  -webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+#loader .ruler{position:absolute;top:0;left:0;background:var(--ink-2);border-color:var(--line);border-style:solid}
+#loader .rx{right:0;height:18px;border-width:0 0 1px;
+  background-image:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 10px),repeating-linear-gradient(to right,var(--dim) 0 1px,transparent 1px 100px);
+  background-size:100% 5px,100% 10px;background-position:18px 100%,18px 100%;background-repeat:repeat-x}
+#loader .ry{bottom:0;width:18px;border-width:0 1px 0 0;
+  background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 10px),repeating-linear-gradient(to bottom,var(--dim) 0 1px,transparent 1px 100px);
+  background-size:5px 100%,10px 100%;background-position:100% 18px,100% 18px;background-repeat:repeat-y}
+#loader .ruler i{position:absolute;background:var(--rec)}
+#loader .rx i{top:0;bottom:0;width:1px;left:50%}
+#loader .ry i{left:0;right:0;height:1px;top:50%}
+#loader .ld{text-align:center;position:relative}
+#loader .mark{width:clamp(150px,26vw,240px);height:auto;display:block;margin:0 auto;overflow:visible}
+#loader .mark .stroke{fill:none;stroke:var(--paper);stroke-width:1.5;stroke-linejoin:round}
+#loader .mark .fill{fill:var(--paper);opacity:0;transition:opacity .4s}
+#loader .mark .anc rect{fill:var(--ink);stroke:var(--cyan);stroke-width:1.2;opacity:0;transition:opacity .2s}
+#loader .mark .hnd{opacity:0;transition:opacity .3s}
+#loader .mark .hnd line{stroke:var(--cyan);stroke-width:1}
+#loader .mark .hnd circle{fill:var(--cyan)}
+#loader .mark .bbox{opacity:0;transition:opacity .3s}
+#loader .mark .bbox rect{fill:none;stroke:var(--rec);stroke-width:1}
+#loader .mark .bbox rect.h{fill:var(--ink)}
+#loader .mark .bbox text{fill:var(--rec);font-family:var(--mono);font-size:9px;letter-spacing:.08em}
+#loader .mono{color:var(--dim);margin-top:22px}
+#loader .sw{display:flex;gap:8px;justify-content:center;margin-top:16px}
+#loader .sw i{width:12px;height:12px;border:1px solid var(--line);background:transparent;transition:background .3s,border-color .3s}
+#loader .sw i.on{background:var(--c);border-color:var(--c)}
+/* mobile-only "use a laptop" note */
+#loader .lmob{display:none;max-width:280px;margin:22px auto 0;padding:10px 14px;border:1px dashed var(--line);
+  color:var(--paper);font-size:10px;line-height:1.7;letter-spacing:.1em;text-transform:none;opacity:0;animation:lmobIn .5s .3s forwards}
+#loader .lmob span{display:block;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
+@keyframes lmobIn{to{opacity:1}}
+@media (max-width:768px),(pointer:coarse) and (max-width:1024px){#loader .lmob{display:block}}
 
 /* ---------- CURSOR: focus reticle ---------- */
 .cur,.cur-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:195;mix-blend-mode:difference}
